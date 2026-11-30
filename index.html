@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2F5BD3">
+  <title>Meu dinheiro</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <h1 class="brand">Meu dinheiro</h1>
+      <div class="month-nav" role="group" aria-label="Mês">
+        <button class="icon-btn" id="prev-month" aria-label="Mês anterior">‹</button>
+        <span id="month-label" aria-live="polite"></span>
+        <button class="icon-btn" id="next-month" aria-label="Próximo mês">›</button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Seções">
+      <button data-view="resumo">Resumo</button>
+      <button data-view="lancamentos">Lançamentos</button>
+      <button data-view="importar">Importar fatura</button>
+      <button data-view="limites">Categorias e limites</button>
+      <button data-view="backup">Backup</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="storage-warning" class="warning" hidden>
+      Este navegador não está deixando salvar os dados. O que você lançar agora some ao fechar a página.
+      Abra o app fora da janela anônima ou faça um backup antes de sair.
+    </div>
+    <section id="view-resumo" class="view"></section>
+    <section id="view-lancamentos" class="view" hidden></section>
+    <section id="view-importar" class="view" hidden></section>
+    <section id="view-limites" class="view" hidden></section>
+    <section id="view-backup" class="view" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
